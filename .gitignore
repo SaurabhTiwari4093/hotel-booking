@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Reference documents (the brief) stay out of the repository.
+*.pdf

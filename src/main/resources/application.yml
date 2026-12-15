@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: hotel-booking
+  jackson:
+    factory:
+      constraints:
+        read:
+          max-document-length: 65536    # bytes; every request body here is a few hundred
+          max-string-length: 1000       # the domain allows 200 characters; this stops a huge value early
+    deserialization:
+      accept-float-as-int: false        # "starRating": 4.99 is an error, not 4 stars
+    datatype:
+      enum:
+        fail-on-numbers-for-enums: true # "amenities": [1] is an error, not PARKING
+    default-leniency: false             # a date field takes "2027-01-10", not a timestamp
+    mapper:
+      allow-coercion-of-scalars: false  # "guests": "2" is an error, not 2
+    read:
+      strict-duplicate-detection: true  # a key sent twice is an error, not "last one wins"
+
+hotel-booking:
+  booking:
+    hold-duration: PT15M          # how long an unpaid booking keeps its room
+    max-stay-nights: 30
+    max-days-ahead: 365           # how far ahead a stay can start
+    expiry-sweep-interval: PT1M   # how often expired holds are released
+  pricing:
+    strategy: standard            # standard | weekend
+    weekend-surcharge-percent: 20
+  cancellation:
+    policy: flexible              # flexible | non-refundable
+    full-refund-days-before-check-in: 2
+    late-refund-percent: 50
+  demo-data:
+    enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
